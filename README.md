@@ -1,55 +1,33 @@
-# Genumi
+# Genumi — Contrôle de physique-chimie
 
-Chatbot local pour calculatrice **NumWorks** (application `.nwa`), écrit en C avec l'EADK d'Epsilon.
+Version personnelle de Genumi avec une base de connaissances ciblée sur les chapitres de thermodynamique et de cinétique chimique.
 
-Genumi répond à des questions à partir d'une base de connaissances (sciences, histoire, géographie, littérature, STI2D, collège et lycée), fait des calculs pas à pas, des pourcentages, des traductions français-anglais, et propose un mode d'entraînement à la frappe.
+## Contenu de la base
 
-## Installation
+La base couvre notamment :
+- Premier principe : ΔU = W + Q, conventions de signe, travail et transfert thermique.
+- Calorimétrie : Q = mcΔT, capacité thermique, bilans et équilibre thermique.
+- Transferts thermiques : conduction, convection et rayonnement.
+- Cinétique : vitesse moyenne et instantanée, facteurs cinétiques et catalyse.
+- Cinétique d'ordre 1 : loi exponentielle, logarithme népérien, linéarisation, constante k, constante de temps τ et temps de demi-réaction.
+- Méthodes de calcul, isolation d'inconnues et conversions d'unités.
 
-1. Télécharge le fichier `.nwa` dans la section [Releases](../../releases).
-2. Ouvre *Extra apps* sur le site NumWorks (ou sur la calculatrice) et choisis le fichier.
+## Compilation
 
-Deux variantes sont fournies :
-- **Genumi_visible.nwa** : avec le nom et l'icône colorée ;
-- **Genumi_invisible.nwa** : avec une icône blanche et sans nom.
+Le workflow GitHub Actions compile automatiquement les variantes visible et invisible au format NumWorks `.nwa`.
 
-## Utilisation rapide
+Dans l'onglet **Actions**, ouvrir le workflow **build-nwa**. Les deux fichiers sont disponibles dans les artefacts du lancement réussi.
 
-- Tape ta question et appuie sur **EXE** : `c'est quoi une molécule ?`
-- Calculs avec étapes : `(2+3)*4`, `2(3+4)`, `7/2`
-- Pourcentages : `15 % de 240`, `36 sur 240`
-- Traduction : `traduis bonjour en anglais`
-- Table de multiplication : `table de 7`
-- Entraînement à la frappe : appuie sur la touche **×10^x** (la barre de saisie doit être vide), recopie la phrase affichée, puis EXE. Appuie de nouveau sur ×10^x pour quitter.
+## Modifier la base
 
-## Compiler
+Les entrées sont dans `kb/qa.txt`, au format :
 
-Le `.nwa` est produit automatiquement par **GitHub Actions** (onglet *Actions*, workflow `build-nwa`). Les deux variantes sont des artefacts à télécharger.
-
-En local, avec la chaîne ARM et `nwlink` :
-
-```sh
-python3 tools/build_kb.py kb/qa.txt
-make VARIANT=visible      # output/visible/Genumi_visible.nwa
-make VARIANT=invisible    # output/invisible/Genumi_invisible.nwa
+```
+question | réponse | mots-clés
 ```
 
-## Base de connaissances
+Après modification, le workflow régénère les fichiers C puis compile les deux applications.
 
-- `kb/qa.txt` et `kb/extra*.txt` : une entrée par ligne, au format `question | réponse | mots-clés`.
-- `kb/dict_fr_en.tsv` : dictionnaire français-anglais, une paire par ligne (`français|anglais`).
-- `tools/build_kb.py` génère `src/kb_data.h`, `src/kb_words.h` et `src/dict_data.h`.
+## Projet d'origine
 
-Pour ajouter des entrées, ajoute des lignes à un fichier `kb/extra*.txt`, puis relance `build_kb.py`.
-
-## Limites
-
-Genumi ne comprend pas le sens des phrases : il répond à partir de mots-clés et de sa base. Il ne résout pas les exercices nouveaux et ne remplace pas un professeur.
-
-## Crédits
-
-Voir [CREDITS.md](CREDITS.md).
-
-## Licence
-
-GPL-3.0 : Genumi reprend du code de NumPlay, distribué sous cette licence. Voir le fichier LICENSE.
+Cette version est une copie personnelle de Genumi. Le dépôt d'origine n'est pas modifié. Consulter `CREDITS.md` et `LICENSE` pour les crédits et conditions de redistribution.
